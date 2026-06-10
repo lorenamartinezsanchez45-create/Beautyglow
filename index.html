@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BeautyGlow Estética - Tu belleza, nuestra innovación">
+<title>BeautyGlow Estética</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--rosa:#f7c8d8;
+--rosa2:#ffe8ef;
+--dorado:#d4af37;
+--blanco:#ffffff;
+--oscuro:#333;
+--gris:#777;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#fff;
+color:var(--oscuro);
+overflow-x:hidden;
+}
+
+section{
+padding:90px 10%;
+}
+
+h2{
+font-size:2.5rem;
+text-align:center;
+margin-bottom:20px;
+color:var(--dorado);
+}
+
+p{
+line-height:1.8;
+}
+
+/* HEADER */
+
+header{
+position:fixed;
+width:100%;
+top:0;
+left:0;
+background:rgba(255,255,255,.95);
+backdrop-filter:blur(10px);
+z-index:1000;
+box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 10%;
+}
+
+.logo{
+font-size:1.6rem;
+font-weight:700;
+color:var(--dorado);
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav a{
+text-decoration:none;
+color:var(--oscuro);
+font-weight:500;
+transition:.3s;
+}
+
+nav a:hover{
+color:var(--dorado);
+}
+
+.menu-toggle{
+display:none;
+font-size:2rem;
+cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:
+linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.6)),
+url("https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80");
+background-size:cover;
+background-position:center;
+}
+
+.hero-content{
+max-width:800px;
+animation:fadeUp 1.5s;
+}
+
+.hero h1{
+font-size:4rem;
+color:var(--dorado);
+}
+
+.hero p{
+font-size:1.3rem;
+margin:20px 0;
+}
+
+.btn{
+display:inline-block;
+padding:14px 35px;
+background:linear-gradient(45deg,var(--rosa),var(--dorado));
+color:white;
+text-decoration:none;
+border-radius:30px;
+font-weight:600;
+transition:.4s;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+}
+
+/* ABOUT */
+
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+align-items:center;
+}
+
+.about img{
+width:100%;
+border-radius:20px;
+}
+
+/* SERVICES */
+
+.services-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 5px 25px rgba(0,0,0,.08);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card-content{
+padding:20px;
+}
+
+.card-content h3{
+margin-bottom:10px;
+}
+
+/* RESERVA */
+
+.booking{
+background:var(--rosa2);
+}
+
+.form{
+max-width:700px;
+margin:auto;
+display:grid;
+gap:15px;
+}
+
+.form input,
+.form select,
+.form textarea{
+padding:15px;
+border:none;
+border-radius:10px;
+}
+
+.form button{
+border:none;
+cursor:pointer;
+}
+
+/* TESTIMONIOS */
+
+.testimonials{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+.testimonial{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.stars{
+color:gold;
+font-size:1.2rem;
+}
+
+/* TIMELINE */
+
+.timeline{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.timeline-item{
+padding:25px;
+border-left:5px solid var(--dorado);
+background:#fafafa;
+border-radius:10px;
+}
+
+/* SOCIAL */
+
+.social{
+text-align:center;
+background:var(--rosa2);
+}
+
+.social-icons{
+display:flex;
+justify-content:center;
+gap:30px;
+margin-top:30px;
+}
+
+.social-icons a{
+font-size:2rem;
+text-decoration:none;
+color:var(--dorado);
+}
+
+/* OBJETIVOS */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:20px;
+text-align:center;
+}
+
+.stat{
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.number{
+font-size:2.5rem;
+font-weight:700;
+color:var(--dorado);
+}
+
+/* CONTACTO */
+
+.contact-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+}
+
+iframe{
+width:100%;
+height:300px;
+border:none;
+border-radius:15px;
+}
+
+/* FOOTER */
+
+footer{
+background:#222;
+color:white;
+text-align:center;
+padding:30px;
+}
+
+/* ANIMACIONES */
+
+.hidden{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.show{
+opacity:1;
+transform:translateY(0);
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.about,
+.contact-grid{
+grid-template-columns:1fr;
+}
+
+nav ul{
+display:none;
+flex-direction:column;
+position:absolute;
+top:70px;
+right:20px;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+nav ul.active{
+display:flex;
+}
+
+.menu-toggle{
+display:block;
+}
+
+.hero h1{
+font-size:2.5rem;
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="navbar">
+<div class="logo">BeautyGlow</div>
+
+<nav>
+<ul id="menu">
+<li><a href="#inicio">Inicio</a></li>
+<li><a href="#nosotros">Nosotros</a></li>
+<li><a href="#servicios">Servicios</a></li>
+<li><a href="#reserva">Reserva</a></li>
+<li><a href="#contacto">Contacto</a></li>
+</ul>
+</nav>
+
+<div class="menu-toggle" id="toggle">☰</div>
+</div>
+</header>
+
+<section class="hero" id="inicio">
+<div class="hero-content">
+<h1>BeautyGlow Estética</h1>
+<p>Tu belleza, nuestra innovación</p>
+<a href="#reserva" class="btn">Reserva tu cita</a>
+</div>
+</section>
+
+<section id="nosotros" class="hidden">
+<h2>Sobre Nosotros</h2>
+
+<div class="about">
+<div>
+<p>
+BeautyGlow Estética nace con el objetivo de ofrecer tratamientos de belleza innovadores,
+personalizados y adaptados a las necesidades de cada cliente.
+</p>
+
+<br>
+
+<p>
+Nuestro equipo combina experiencia, profesionalidad y tecnología para proporcionar una
+experiencia única centrada en el bienestar y la satisfacción.
+</p>
+</div>
+
+<img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80">
+</div>
+</section>
+
+<section id="servicios" class="hidden">
+<h2>Nuestros Servicios</h2>
+
+<div class="services-grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80">
+<div class="card-content">
+<h3>Tratamientos Faciales</h3>
+<p>Cuidado avanzado para una piel saludable.</p>
+<a href="#" class="btn">Más información</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80">
+<div class="card-content">
+<h3>Tratamientos Corporales</h3>
+<p>Reafirma y revitaliza tu cuerpo.</p>
+<a href="#" class="btn">Más información</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80">
+<div class="card-content">
+<h3>Depilación</h3>
+<p>Resultados duraderos y confortables.</p>
+<a href="#" class="btn">Más información</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80">
+<div class="card-content">
+<h3>Maquillaje Profesional</h3>
+<p>Realza tu belleza para cualquier ocasión.</p>
+<a href="#" class="btn">Más información</a>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="reserva" class="booking hidden">
+<h2>Reserva Online</h2>
+
+<form class="form" onsubmit="reservar(event)">
+<input type="text" placeholder="Nombre completo" required>
+
+<select required>
+<option>Selecciona un servicio</option>
+<option>Facial</option>
+<option>Corporal</option>
+<option>Depilación</option>
+<option>Maquillaje</option>
+<option>Manicura y Pedicura</option>
+</select>
+
+<input type="date" required>
+<input type="time" required>
+
+<button class="btn">Confirmar Reserva</button>
+</form>
+</section>
+
+<section class="hidden">
+<h2>Opiniones</h2>
+
+<div class="testimonials">
+
+<div class="testimonial">
+<div class="stars">★★★★★</div>
+<h4>Laura Martínez</h4>
+<p>Excelente atención y resultados increíbles.</p>
+</div>
+
+<div class="testimonial">
+<div class="stars">★★★★★</div>
+<h4>Ana López</h4>
+<p>Profesionalidad y trato cercano.</p>
+</div>
+
+<div class="testimonial">
+<div class="stars">★★★★★</div>
+<h4>Carmen Ruiz</h4>
+<p>Mi centro de estética favorito.</p>
+</div>
+
+</div>
+</section>
+
+<section class="hidden">
+<h2>Transformación Digital</h2>
+
+<div class="timeline">
+<div class="timeline-item">🌐 Página web profesional</div>
+<div class="timeline-item">📅 Sistema digital de citas</div>
+<div class="timeline-item">👥 CRM de clientes</div>
+<div class="timeline-item">📈 Marketing digital</div>
+<div class="timeline-item">🎓 Formación tecnológica</div>
+<div class="timeline-item">🤖 Inteligencia Artificial</div>
+</div>
+</section>
+
+<section class="social hidden">
+<h2>Redes Sociales</h2>
+
+<p>Consejos, promociones, tendencias y resultados reales.</p>
+
+<div class="social-icons">
+<a href="#">📸</a>
+<a href="#">🎵</a>
+<a href="#">👍</a>
+</div>
+</section>
+
+<section class="hidden">
+<h2>Objetivos del Proyecto</h2>
+
+<div class="stats">
+
+<div class="stat">
+<div class="number" data-target="30">0</div>
+<p>% más reservas</p>
+</div>
+
+<div class="stat">
+<div class="number" data-target="2000">0</div>
+<p>Seguidores</p>
+</div>
+
+<div class="stat">
+<div class="number" data-target="4.5">0</div>
+<p>Valoración</p>
+</div>
+
+<div class="stat">
+<div class="number" data-target="50">0</div>
+<p>% menos tiempo</p>
+</div>
+
+<div class="stat">
+<div class="number" data-target="80">0</div>
+<p>% clientes recurrentes</p>
+</div>
+
+</div>
+</section>
+
+<section id="contacto" class="hidden">
+<h2>Contacto</h2>
+
+<div class="contact-grid">
+
+<div>
+<p><strong>Dirección:</strong> Calle Belleza 123</p>
+<p><strong>Teléfono:</strong> +34 600 000 000</p>
+<p><strong>Email:</strong> info@beautyglow.com</p>
+</div>
+
+<iframe
+src="https://maps.google.com/maps?q=Madrid&t=&z=13&ie=UTF8&iwloc=&output=embed">
+</iframe>
+
+</div>
+</section>
+
+<footer>
+<h3>BeautyGlow Estética</h3>
+<p>Tu belleza, nuestra innovación</p>
+<p>© 2026 Todos los derechos reservados.</p>
+</footer>
+
+<script>
+
+// MENU MOVIL
+
+const toggle=document.getElementById("toggle");
+const menu=document.getElementById("menu");
+
+toggle.addEventListener("click",()=>{
+menu.classList.toggle("active");
+});
+
+// RESERVA
+
+function reservar(e){
+e.preventDefault();
+alert("¡Reserva realizada correctamente!");
+}
+
+// SCROLL ANIMATIONS
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+});
+
+document.querySelectorAll(".hidden").forEach(el=>{
+observer.observe(el);
+});
+
+// CONTADORES
+
+const counters=document.querySelectorAll(".number");
+
+counters.forEach(counter=>{
+
+const update=()=>{
+const target=parseFloat(counter.dataset.target);
+const current=parseFloat(counter.innerText);
+
+const increment=target/100;
+
+if(current<target){
+counter.innerText=(current+increment).toFixed(target % 1 ? 1 : 0);
+setTimeout(update,20);
+}else{
+counter.innerText=target;
+}
+};
+
+update();
+
+});
+
+</script>
+
+</body>
+</html>
